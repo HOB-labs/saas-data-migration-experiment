@@ -1,0 +1,57 @@
+{
+  "annotator_metadata": null,
+  "content_hash": "469c0ec8833b70b4c3b863073e17aa947dc502f7e3c95be6bd9af9354acf87e1",
+  "creation_timestamp": "2026-08-14T11:24:24.816300+00:00",
+  "dataset": "nhs_pca",
+  "ground_truth_id": "GROUND-TRUTH-NHS_PCA-existing-config-v1",
+  "immutability_note": "This input is written before execution and is never modified by an experiment run.",
+  "mapping_source": "Existing version-controlled config.py schema_map mappings.",
+  "mappings": {
+    "bnf_hierarchy": {
+      "BNF_CHAPTER": "bnf_chapter",
+      "BNF_CHAPTER_CODE": "bnf_chapter_code",
+      "BNF_CHEMICAL_SUBSTANCE": "bnf_chemical_substance",
+      "BNF_CHEMICAL_SUBSTANCE_CODE": "bnf_chemical_substance_code",
+      "BNF_PARAGRAPH": "bnf_paragraph",
+      "BNF_PARAGRAPH_CODE": "bnf_paragraph_code",
+      "BNF_SECTION": "bnf_section",
+      "BNF_SECTION_CODE": "bnf_section_code"
+    },
+    "icb_regions": {
+      "ICB_CODE": "icb_code",
+      "ICB_NAME": "icb_name",
+      "REGION_CODE": "region_code",
+      "REGION_NAME": "region_name"
+    },
+    "pca_costs": {
+      "BNF_CHAPTER": "bnf_chapter",
+      "BNF_CHAPTER_CODE": "bnf_chapter_code",
+      "BNF_CHEMICAL_SUBSTANCE": "bnf_chemical_substance",
+      "BNF_CHEMICAL_SUBSTANCE_CODE": "bnf_chemical_substance_code",
+      "BNF_PARAGRAPH": "bnf_paragraph",
+      "BNF_PARAGRAPH_CODE": "bnf_paragraph_code",
+      "BNF_PRESENTATION_CODE": "bnf_presentation_code",
+      "BNF_PRESENTATION_NAME": "bnf_presentation_name",
+      "BNF_SECTION": "bnf_section",
+      "BNF_SECTION_CODE": "bnf_section_code",
+      "DISPENSER_ACCOUNT_TYPE": "dispenser_account_type",
+      "GENERIC_BNF_EQUIVALENT_CODE": "generic_bnf_equivalent_code",
+      "GENERIC_BNF_EQUIVALENT_NAME": "generic_bnf_equivalent_name",
+      "ICB_CODE": "icb_code",
+      "ICB_NAME": "icb_name",
+      "ITEMS": "items",
+      "NIC": "net_ingredient_cost",
+      "PHARMACY_ADVANCED_SERVICE": "pharmacy_advanced_service",
+      "PREP_CLASS": "prep_class",
+      "PRESCRIBED_PREP_CLASS": "prescribed_prep_class",
+      "REGION_CODE": "region_code",
+      "REGION_NAME": "region_name",
+      "SNOMED_CODE": "snomed_code",
+      "SUPPLIER_NAME": "supplier_name",
+      "TOTAL_QUANTITY": "total_quantity",
+      "UNIT_OF_MEASURE": "unit_of_measure",
+      "YEAR_MONTH": "year_month"
+    }
+  },
+  "version": "existing-config-v1"
+}

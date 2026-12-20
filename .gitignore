@@ -1,0 +1,36 @@
+# Credentials, browser sessions and private local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.pub
+*credentials*.json
+*service-account*.json
+*storage_state*.json
+*auth-state*.json
+# Runtime evidence and generated output (code-only release)
+results/
+outputs/
+experiment-output/
+experiment_output/
+workspaces/
+benchmarks/public/
+data/
+config/provider-profiles/
+# Local tools and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.manus/
+.work/
+.DS_Store
+*.log

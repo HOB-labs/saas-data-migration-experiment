@@ -1,0 +1,264 @@
+{
+  "schema_id": "MOVIES-SNOWFLAKE-TARGET-v1",
+  "dataset": "movies",
+  "target_platform": "Snowflake",
+  "schema_version": "movies-snowflake-v1",
+  "schema_source": "independent",
+  "design_basis": "Manually curated analytical target schema. It is a static experimental input and is not constructed from MongoDB discovery output.",
+  "matching_visibility": "Target names are candidate inputs to Stage 2; descriptions and semantic ground truth are not passed to the matcher.",
+  "flattening_policy": "Nested arrays and objects are retained as serialized text because the current recursive flattening adapter has no native nested/repeated target writer.",
+  "fields": [
+    {
+      "name": "AWARD_NOMINATION_COUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Number of award nominations."
+    },
+    {
+      "name": "AWARD_SUMMARY",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Textual summary of awards information."
+    },
+    {
+      "name": "AWARD_WIN_COUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Number of awards won."
+    },
+    {
+      "name": "PRINCIPAL_CAST",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Serialized list of featured performers."
+    },
+    {
+      "name": "PRODUCTION_COUNTRIES",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Serialized list of production countries."
+    },
+    {
+      "name": "FILM_DIRECTORS",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Serialized list of directors."
+    },
+    {
+      "name": "SYNOPSIS_EXTENDED",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Long-form narrative synopsis."
+    },
+    {
+      "name": "CONTENT_CATEGORIES",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Serialized list of genre categories."
+    },
+    {
+      "name": "EXTERNAL_MOVIE_REFERENCE",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "External movie catalogue identifier."
+    },
+    {
+      "name": "AUDIENCE_RATING",
+      "type": "FLOAT",
+      "mode": "NULLABLE",
+      "description": "Audience or external rating score."
+    },
+    {
+      "name": "AUDIENCE_RATING_LEGACY",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Integer-form audience rating retained by the source."
+    },
+    {
+      "name": "AUDIENCE_VOTE_COUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Number of audience votes."
+    },
+    {
+      "name": "AUDIO_LANGUAGES",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Serialized list of available languages."
+    },
+    {
+      "name": "CATALOGUE_LAST_REFRESHED",
+      "type": "TIMESTAMP_NTZ",
+      "mode": "NULLABLE",
+      "description": "Timestamp at which the catalogue entry was last refreshed."
+    },
+    {
+      "name": "CRITIC_SCORE",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Aggregate critic score."
+    },
+    {
+      "name": "SOURCE_DOCUMENT_ID",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Stable identifier of the originating source document."
+    },
+    {
+      "name": "COMMENTARY_COUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Number of platform comments."
+    },
+    {
+      "name": "SYNOPSIS_BRIEF",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Short narrative plot summary."
+    },
+    {
+      "name": "POSTER_URL",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Web address of the film poster image."
+    },
+    {
+      "name": "CONTENT_CERTIFICATION",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Age or content classification."
+    },
+    {
+      "name": "RELEASE_TIMESTAMP",
+      "type": "TIMESTAMP_NTZ",
+      "mode": "NULLABLE",
+      "description": "Film release timestamp."
+    },
+    {
+      "name": "DURATION_MINUTES",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Running time in minutes."
+    },
+    {
+      "name": "FILM_TITLE",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Published title of the film."
+    },
+    {
+      "name": "BOX_OFFICE_REVENUE",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Reported box-office revenue in the source representation."
+    },
+    {
+      "name": "CRITIC_CONSENSUS",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Editorial critic-consensus text."
+    },
+    {
+      "name": "CRITIC_APPROVAL_PERCENT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Percentage of favourable critic reviews."
+    },
+    {
+      "name": "CRITIC_REVIEW_COUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Number of critic reviews."
+    },
+    {
+      "name": "CRITIC_AVERAGE_SCORE",
+      "type": "FLOAT",
+      "mode": "NULLABLE",
+      "description": "Average critic rating."
+    },
+    {
+      "name": "CRITIC_AVERAGE_SCORE_LEGACY",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Integer-form critic rating retained by the source."
+    },
+    {
+      "name": "HOME_MEDIA_RELEASE_TIMESTAMP",
+      "type": "TIMESTAMP_NTZ",
+      "mode": "NULLABLE",
+      "description": "Home-media release timestamp."
+    },
+    {
+      "name": "REVIEW_DATA_LAST_REFRESHED",
+      "type": "TIMESTAMP_NTZ",
+      "mode": "NULLABLE",
+      "description": "Timestamp at which review data was last refreshed."
+    },
+    {
+      "name": "FAVOURABLE_REVIEW_COUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Number of favourable critic reviews."
+    },
+    {
+      "name": "PRODUCTION_COMPANY",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Production company or studio."
+    },
+    {
+      "name": "UNFAVOURABLE_REVIEW_COUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Number of unfavourable critic reviews."
+    },
+    {
+      "name": "VIEWER_APPROVAL_PERCENT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Percentage of favourable viewer reviews."
+    },
+    {
+      "name": "VIEWER_REVIEW_COUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Number of viewer reviews."
+    },
+    {
+      "name": "VIEWER_AVERAGE_SCORE",
+      "type": "FLOAT",
+      "mode": "NULLABLE",
+      "description": "Average viewer rating."
+    },
+    {
+      "name": "VIEWER_AVERAGE_SCORE_LEGACY",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Integer-form viewer rating retained by the source."
+    },
+    {
+      "name": "REVIEW_WEBSITE_URL",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Web address of the review site entry."
+    },
+    {
+      "name": "CONTENT_FORMAT",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Catalogue content format, such as movie or series."
+    },
+    {
+      "name": "SCREENWRITERS",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Serialized list of writing credits."
+    },
+    {
+      "name": "RELEASE_YEAR",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Calendar year of release."
+    }
+  ]
+}

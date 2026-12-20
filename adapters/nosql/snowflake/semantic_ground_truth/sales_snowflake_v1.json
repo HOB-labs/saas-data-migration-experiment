@@ -1,0 +1,23 @@
+{
+  "ground_truth_id": "SALES-SNOWFLAKE-SEMANTIC-v1",
+  "dataset": "sales",
+  "source_platform": "MongoDB",
+  "target_platform": "Snowflake",
+  "target_schema_version": "sales-snowflake-v1",
+  "mapping_type": "semantic",
+  "ground_truth_source": "independent_manual_annotation",
+  "matcher_visibility": "evaluation_only",
+  "immutability_note": "This independent semantic annotation is a static evaluation input. Stage 2 must predict before it is loaded for evaluation.",
+  "mappings": {
+    "COUPON_USED": "PROMOTIONAL_DISCOUNT_APPLIED",
+    "CUSTOMER_AGE_NUMBER_INT": "CUSTOMER_AGE_YEARS",
+    "CUSTOMER_EMAIL": "EMAIL_ADDRESS",
+    "CUSTOMER_GENDER": "CUSTOMER_SEX",
+    "CUSTOMER_SATISFACTION_NUMBER_INT": "SERVICE_SATISFACTION_SCORE",
+    "ITEMS": "PURCHASED_ITEMS",
+    "MONGO_ID": "SOURCE_DOCUMENT_ID",
+    "PURCHASE_METHOD": "ORDER_CHANNEL",
+    "SALE_DATE_DATE_NUMBER_LONG": "TRANSACTION_TIMESTAMP",
+    "STORE_LOCATION": "RETAIL_LOCATION"
+  }
+}

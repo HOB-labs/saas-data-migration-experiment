@@ -1,0 +1,186 @@
+{
+  "schema_id": "UK_FSA_FOOD_HYGIENE-BQ-TARGET-v1",
+  "dataset": "uk_fsa_food_hygiene",
+  "target_platform": "BigQuery",
+  "schema_version": "uk_fsa_food_hygiene-bq-v1",
+  "schema_source": "independent",
+  "design_basis": "Manually curated analytical target schema. It is a static experimental input and is not constructed from MongoDB discovery output.",
+  "matching_visibility": "Target names are candidate inputs to Stage 2; descriptions and semantic ground truth are not passed to the matcher.",
+  "flattening_policy": "Nested arrays and objects are retained as serialized text because the current recursive flattening adapter has no native nested/repeated target writer.",
+  "fields": [
+    {
+      "name": "PREMISES_ADDRESS_LINE_1",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "First line of the premises address."
+    },
+    {
+      "name": "PREMISES_ADDRESS_LINE_2",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Second line of the premises address."
+    },
+    {
+      "name": "PREMISES_ADDRESS_LINE_3",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Third line of the premises address."
+    },
+    {
+      "name": "PREMISES_ADDRESS_LINE_4",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Fourth line of the premises address."
+    },
+    {
+      "name": "ESTABLISHMENT_NAME",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Registered name of the food business."
+    },
+    {
+      "name": "ESTABLISHMENT_CATEGORY",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Business-category description."
+    },
+    {
+      "name": "ESTABLISHMENT_CATEGORY_CODE",
+      "type": "INT64",
+      "mode": "NULLABLE",
+      "description": "Business-category code."
+    },
+    {
+      "name": "SOURCE_CHANGE_SEQUENCE",
+      "type": "INT64",
+      "mode": "NULLABLE",
+      "description": "Source-system change sequence identifier."
+    },
+    {
+      "name": "DISTANCE_KILOMETRES",
+      "type": "FLOAT64",
+      "mode": "NULLABLE",
+      "description": "Distance from the search or reference point in kilometres."
+    },
+    {
+      "name": "FOOD_HYGIENE_REFERENCE",
+      "type": "INT64",
+      "mode": "NULLABLE",
+      "description": "Food Hygiene Rating Scheme establishment reference."
+    },
+    {
+      "name": "PREMISES_LATITUDE",
+      "type": "FLOAT64",
+      "mode": "NULLABLE",
+      "description": "Latitude of the premises."
+    },
+    {
+      "name": "PREMISES_LONGITUDE",
+      "type": "FLOAT64",
+      "mode": "NULLABLE",
+      "description": "Longitude of the premises."
+    },
+    {
+      "name": "COUNCIL_BUSINESS_REFERENCE",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Local authority business reference."
+    },
+    {
+      "name": "COUNCIL_CODE",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Local authority code."
+    },
+    {
+      "name": "COUNCIL_CONTACT_EMAIL",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Local authority contact email address."
+    },
+    {
+      "name": "COUNCIL_NAME",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Name of the responsible local authority."
+    },
+    {
+      "name": "COUNCIL_WEBSITE_URL",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Local authority website address."
+    },
+    {
+      "name": "SOURCE_DOCUMENT_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Stable identifier of the originating source document."
+    },
+    {
+      "name": "RATING_AWAITING_PUBLICATION",
+      "type": "BOOLEAN",
+      "mode": "NULLABLE",
+      "description": "Whether a new rating is awaiting publication."
+    },
+    {
+      "name": "PREMISES_CONTACT_TELEPHONE",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Telephone number for the premises."
+    },
+    {
+      "name": "PREMISES_POSTCODE",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Postal code of the premises."
+    },
+    {
+      "name": "INSPECTION_RATING_DATE",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "Date associated with the published rating."
+    },
+    {
+      "name": "RATING_CLASSIFICATION_KEY",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Rating classification key."
+    },
+    {
+      "name": "FOOD_HYGIENE_SCORE",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Published food hygiene rating value."
+    },
+    {
+      "name": "OPERATOR_RESPONSE_RIGHT",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Operator right-to-reply information."
+    },
+    {
+      "name": "ASSESSMENT_SCHEME",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Food standards assessment scheme."
+    },
+    {
+      "name": "MANAGEMENT_CONFIDENCE_SCORE",
+      "type": "INT64",
+      "mode": "NULLABLE",
+      "description": "Confidence-in-management component score."
+    },
+    {
+      "name": "HYGIENE_COMPLIANCE_SCORE",
+      "type": "INT64",
+      "mode": "NULLABLE",
+      "description": "Food hygiene compliance component score."
+    },
+    {
+      "name": "PREMISES_STRUCTURE_SCORE",
+      "type": "INT64",
+      "mode": "NULLABLE",
+      "description": "Premises structural condition component score."
+    }
+  ]
+}

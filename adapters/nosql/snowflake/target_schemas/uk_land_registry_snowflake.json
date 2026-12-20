@@ -1,0 +1,114 @@
+{
+  "schema_id": "UK_LAND_REGISTRY-SNOWFLAKE-TARGET-v1",
+  "dataset": "uk_land_registry",
+  "target_platform": "Snowflake",
+  "schema_version": "uk_land_registry-snowflake-v1",
+  "schema_source": "independent",
+  "design_basis": "Manually curated analytical target schema. It is a static experimental input and is not constructed from MongoDB discovery output.",
+  "matching_visibility": "Target names are candidate inputs to Stage 2; descriptions and semantic ground truth are not passed to the matcher.",
+  "flattening_policy": "Nested arrays and objects are retained as serialized text because the current recursive flattening adapter has no native nested/repeated target writer.",
+  "fields": [
+    {
+      "name": "ADMINISTRATIVE_COUNTY",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Administrative county of the property."
+    },
+    {
+      "name": "COMPLETION_DATE",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "Date on which the property transfer completed."
+    },
+    {
+      "name": "REGISTRATION_DISTRICT",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Land-registration district."
+    },
+    {
+      "name": "TENURE_TYPE",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Property tenure, such as freehold or leasehold."
+    },
+    {
+      "name": "PROPERTY_LOCALITY",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Locality associated with the property."
+    },
+    {
+      "name": "SOURCE_DOCUMENT_ID",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Stable identifier of the originating source document."
+    },
+    {
+      "name": "NEW_BUILD_INDICATOR",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Indicator showing whether the property is new or existing."
+    },
+    {
+      "name": "PRIMARY_ADDRESSABLE_NAME",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Primary addressable object name."
+    },
+    {
+      "name": "PROPERTY_POSTCODE",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Postal code of the property."
+    },
+    {
+      "name": "PRICE_PAID_CATEGORY",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Price Paid Data category type."
+    },
+    {
+      "name": "SALE_CONSIDERATION_AMOUNT",
+      "type": "NUMBER(38,0)",
+      "mode": "NULLABLE",
+      "description": "Recorded property transaction amount."
+    },
+    {
+      "name": "DWELLING_CATEGORY",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Property type or dwelling category."
+    },
+    {
+      "name": "TRANSACTION_RECORD_STATUS",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Status of the Price Paid Data transaction record."
+    },
+    {
+      "name": "SECONDARY_ADDRESSABLE_NAME",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Secondary addressable object name."
+    },
+    {
+      "name": "THOROUGHFARE_NAME",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Street or thoroughfare name."
+    },
+    {
+      "name": "POST_TOWN",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Postal town or city."
+    },
+    {
+      "name": "PROPERTY_TRANSACTION_REFERENCE",
+      "type": "VARCHAR",
+      "mode": "NULLABLE",
+      "description": "Unique property transaction reference."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# =============================================================================
+# NOSQL MIGRATION PIPELINE — Python Dependencies
+# =============================================================================
+# Install with:
+#   pip install -r requirements.txt
+#
+# Tested on Python 3.10+
+# =============================================================================
+
+# ── Embedding models (Stage 2 — AI schema matching) ──────────────────────────
+sentence-transformers>=2.7.0      # MiniLM, MPNet, BGE model loading + inference
+torch>=2.0.0                      # PyTorch backend for sentence-transformers
+
+# ── Evaluation metrics ────────────────────────────────────────────────────────
+scikit-learn>=1.3.0               # Accuracy, Precision, Recall, F1-score
+
+# ── Memory profiling ──────────────────────────────────────────────────────────
+psutil>=5.9.0                     # RSS memory usage tracking
+
+# ── Data handling ─────────────────────────────────────────────────────────────
+pandas>=2.0.0                     # DataFrame operations
+numpy>=1.24.0                     # Numerical operations
+
+# ── MongoDB source database ───────────────────────────────────────────────────
+pymongo>=4.6.0                    # MongoDB driver
+dnspython>=2.4.0                  # Required for mongodb+srv:// URIs
+
+# ── Dataset downloading ───────────────────────────────────────────────────────
+requests>=2.31.0                  # HTTP downloads (FSA API, Land Registry, GitHub)
+
+# ── Snowflake target ──────────────────────────────────────────────────────────
+snowflake-connector-python[pandas]>=3.5.0 # Snowflake connector with write_pandas dependencies
+snowflake-sqlalchemy>=1.5.0       # Snowflake SQLAlchemy dialect
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tqdm>=4.66.0                      # Progress bars
+python-dotenv>=1.0.0              # Optional: load .env config overrides
+matplotlib>=3.7.0            # Framework evidence-package figures
+
+# Shared HITL governance portal
+-r data_migration_governance/requirements.txt

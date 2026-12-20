@@ -1,0 +1,30 @@
+{
+  "ground_truth_id": "UK_LAND_REGISTRY-BQ-SEMANTIC-v1",
+  "dataset": "uk_land_registry",
+  "source_platform": "MongoDB",
+  "target_platform": "BigQuery",
+  "target_schema_version": "uk_land_registry-bq-v1",
+  "mapping_type": "semantic",
+  "ground_truth_source": "independent_manual_annotation",
+  "matcher_visibility": "evaluation_only",
+  "immutability_note": "This independent semantic annotation is a static evaluation input. Stage 2 must predict before it is loaded for evaluation.",
+  "mappings": {
+    "COUNTY": "ADMINISTRATIVE_COUNTY",
+    "DATE_OF_TRANSFER": "COMPLETION_DATE",
+    "DISTRICT": "REGISTRATION_DISTRICT",
+    "DURATION": "TENURE_TYPE",
+    "LOCALITY": "PROPERTY_LOCALITY",
+    "MONGO_ID": "SOURCE_DOCUMENT_ID",
+    "OLD_NEW": "NEW_BUILD_INDICATOR",
+    "PAON": "PRIMARY_ADDRESSABLE_NAME",
+    "POSTCODE": "PROPERTY_POSTCODE",
+    "PPD_CATEGORY_TYPE": "PRICE_PAID_CATEGORY",
+    "PRICE": "SALE_CONSIDERATION_AMOUNT",
+    "PROPERTY_TYPE": "DWELLING_CATEGORY",
+    "RECORD_STATUS": "TRANSACTION_RECORD_STATUS",
+    "SAON": "SECONDARY_ADDRESSABLE_NAME",
+    "STREET": "THOROUGHFARE_NAME",
+    "TOWN_CITY": "POST_TOWN",
+    "TRANSACTION_ID": "PROPERTY_TRANSACTION_REFERENCE"
+  }
+}

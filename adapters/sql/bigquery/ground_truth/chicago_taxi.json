@@ -1,0 +1,51 @@
+{
+  "annotator_metadata": null,
+  "content_hash": "a2b5d2287b3999852d2f3a614158ee37fb1141fcf421b44480604d153efcff59",
+  "creation_timestamp": "2026-08-14T11:24:24.815822+00:00",
+  "dataset": "chicago_taxi",
+  "ground_truth_id": "GROUND-TRUTH-CHICAGO_TAXI-existing-config-v1",
+  "immutability_note": "This input is written before execution and is never modified by an experiment run.",
+  "mapping_source": "Existing version-controlled config.py schema_map mappings.",
+  "mappings": {
+    "community_areas": {
+      "area_id": "area_id",
+      "area_name": "area_name",
+      "community_area_number": "area_number"
+    },
+    "companies": {
+      "active": "is_active",
+      "company_id": "company_id",
+      "company_name": "company_name"
+    },
+    "payment_methods": {
+      "is_cashless": "is_cashless",
+      "payment_id": "payment_id",
+      "payment_type": "payment_type"
+    },
+    "trip_locations": {
+      "dropoff_centroid_latitude": "dropoff_latitude",
+      "dropoff_centroid_longitude": "dropoff_longitude",
+      "pickup_centroid_latitude": "pickup_latitude",
+      "pickup_centroid_longitude": "pickup_longitude",
+      "trip_id": "trip_id"
+    },
+    "trips": {
+      "company": "company_name",
+      "dropoff_community_area": "dropoff_area_id",
+      "extras": "extras_amount",
+      "fare": "fare_amount",
+      "payment_type": "payment_type",
+      "pickup_community_area": "pickup_area_id",
+      "taxi_id": "taxi_id",
+      "tips": "tip_amount",
+      "tolls": "toll_amount",
+      "trip_end_timestamp": "trip_end_timestamp",
+      "trip_id": "trip_id",
+      "trip_miles": "trip_distance_miles",
+      "trip_seconds": "trip_duration_seconds",
+      "trip_start_timestamp": "trip_start_timestamp",
+      "trip_total": "total_amount"
+    }
+  },
+  "version": "existing-config-v1"
+}

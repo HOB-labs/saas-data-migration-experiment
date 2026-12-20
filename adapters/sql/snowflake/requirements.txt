@@ -1,0 +1,43 @@
+# =============================================================================
+# SQL MIGRATION PIPELINE — Python Dependencies
+# =============================================================================
+# Install with:
+#   pip install -r requirements.txt
+#
+# Tested on Python 3.10+
+# =============================================================================
+
+# ── Embedding models (Stage 2 — AI schema matching) ──────────────────────────
+sentence-transformers>=2.7.0      # MiniLM, MPNet, BGE model loading + inference
+torch>=2.0.0                      # PyTorch backend for sentence-transformers
+
+# ── Evaluation metrics ────────────────────────────────────────────────────────
+scikit-learn>=1.3.0               # Accuracy, Precision, Recall, F1-score
+
+# ── Memory profiling ──────────────────────────────────────────────────────────
+psutil>=5.9.0                     # RSS memory usage tracking
+
+# ── Data handling ─────────────────────────────────────────────────────────────
+pandas>=2.1.2,<3.0.0             # Connector-supported DataFrame operations
+pyarrow>=14.0.1,<24              # Required by the Snowflake connector pandas extra
+numpy>=1.24.0                     # Numerical operations
+
+# ── MySQL source database ─────────────────────────────────────────────────────
+sqlalchemy>=2.0.0                 # ORM / engine for MySQL
+pymysql>=1.1.0                    # MySQL driver (used by SQLAlchemy)
+cryptography>=41.0.0              # Required by PyMySQL for auth
+
+# ── Dataset downloading ───────────────────────────────────────────────────────
+requests>=2.31.0                  # HTTP downloads (Socrata API, GOV.UK, NHSBSA)
+
+# ── Snowflake target ──────────────────────────────────────────────────────────
+snowflake-connector-python>=3.5.0 # Snowflake connector
+snowflake-sqlalchemy>=1.5.0       # Snowflake SQLAlchemy dialect
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tqdm>=4.66.0                      # Progress bars
+python-dotenv>=1.0.0              # Optional: load .env config overrides
+matplotlib>=3.7.0            # Framework evidence-package figures
+
+# Shared HITL governance portal
+-r data_migration_governance/requirements.txt

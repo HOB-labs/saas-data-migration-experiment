@@ -1,0 +1,72 @@
+{
+  "schema_id": "SALES-BQ-TARGET-v1",
+  "dataset": "sales",
+  "target_platform": "BigQuery",
+  "schema_version": "sales-bq-v1",
+  "schema_source": "independent",
+  "design_basis": "Manually curated analytical target schema. It is a static experimental input and is not constructed from MongoDB discovery output.",
+  "matching_visibility": "Target names are candidate inputs to Stage 2; descriptions and semantic ground truth are not passed to the matcher.",
+  "flattening_policy": "Nested arrays and objects are retained as serialized text because the current recursive flattening adapter has no native nested/repeated target writer.",
+  "fields": [
+    {
+      "name": "PROMOTIONAL_DISCOUNT_APPLIED",
+      "type": "BOOLEAN",
+      "mode": "NULLABLE",
+      "description": "Whether a promotion or coupon was applied to the purchase."
+    },
+    {
+      "name": "CUSTOMER_AGE_YEARS",
+      "type": "INT64",
+      "mode": "NULLABLE",
+      "description": "Age of the customer in complete years."
+    },
+    {
+      "name": "EMAIL_ADDRESS",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Customer contact email address."
+    },
+    {
+      "name": "CUSTOMER_SEX",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Self-reported customer sex or gender category."
+    },
+    {
+      "name": "SERVICE_SATISFACTION_SCORE",
+      "type": "INT64",
+      "mode": "NULLABLE",
+      "description": "Customer satisfaction score associated with the transaction."
+    },
+    {
+      "name": "PURCHASED_ITEMS",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Serialized item-level purchase details; JSON is retained as text by the current flattening adapter."
+    },
+    {
+      "name": "SOURCE_DOCUMENT_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Stable identifier of the originating source document."
+    },
+    {
+      "name": "ORDER_CHANNEL",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Channel through which the order was completed."
+    },
+    {
+      "name": "TRANSACTION_TIMESTAMP",
+      "type": "TIMESTAMP",
+      "mode": "NULLABLE",
+      "description": "Timestamp at which the sale was recorded."
+    },
+    {
+      "name": "RETAIL_LOCATION",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Store or retail location associated with the sale."
+    }
+  ]
+}

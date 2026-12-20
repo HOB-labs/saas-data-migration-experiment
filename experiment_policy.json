@@ -1,0 +1,118 @@
+{
+  "policy_id": "single-experiment-assurance-v3-metric-hitl",
+  "threshold": 0.85,
+  "score_aggregation": {
+    "method": "weighted_mean_of_stage_metric_scores_per_method",
+    "stage_weights": {
+      "stage1": 1.0,
+      "stage2": 1.0,
+      "stage3": 1.0,
+      "stage4": 1.0,
+      "stage5": 1.0
+    },
+    "strict_pass_requires_all_gates": true
+  },
+  "max_attempts_hitl": 5,
+  "cosine_review_threshold": 0.75,
+  "condition_behavior": {
+    "ai-only": "one autonomous attempt per selected target and repetition",
+    "ai-hitl": "initial attempt plus stage-specific local evidence review for Stage 1–4 failures and up to four bounded retries"
+  },
+  "hitl_ai": {
+    "provider": "openai",
+    "role": "diagnose_current_stage_failure; executable_mapping_selection_is_local_and_deterministic",
+    "openai_max_requests_per_attempt": 2,
+    "openai_technical_retry_only": true,
+    "openai_semantic_retry_limit": 0,
+    "mapping_repair_selection_owner": "deterministic_candidate_solver",
+    "mapping_repair_candidate_source": "current_attempt_only",
+    "mapping_repair_one_to_one": true,
+    "model_environment_variable": "HITL_OPENAI_MODEL",
+    "api_key_environment_variable": "OPENAI_API_KEY",
+    "human_approval_required": true,
+    "execution_owner": "existing_migration_pipeline",
+    "openai_must_not_execute_migrations": true,
+    "prior_attempts": "reference_only",
+    "final_validation_source": "current_retry_attempt_only",
+    "recovery_mode": "rerun_failed_stage_then_continue_forward_for_stages_1_to_4",
+    "hitl_recovery_stages": ["stage1", "stage2", "stage3", "stage4"],
+    "stage5_behavior": "validation_only_no_hitl",
+    "human_must_approve_before_execution": true,
+    "retry_requires_nonempty_stage_repair_actions": true,
+    "do_not_run_later_stage_after_failure": true,
+    "allowed_repair_actions": [
+      "refresh_source_profile",
+      "rerun_schema_matching",
+      "rebuild_transform_and_load",
+      "persist_current_validation_evidence",
+      "rerun_target_validation",
+      "enforce_target_schema_output",
+      "recoerce_target_types_before_load",
+      "repair_target_field_mapping"
+    ]
+  },
+  "stage_thresholds": {
+    "stage1": {
+      "name": "Discovery & Profiling",
+      "minimum_documents": 1,
+      "minimum_fields": 1,
+      "requirements": ["source connection succeeds", "at least one source record is profiled", "source fields are recorded"]
+    },
+    "stage2": {
+      "name": "Schema Mapping",
+      "minimum_metrics": {"Accuracy": 0.85, "Precision": 0.85, "Recall": 0.85, "F1-score": 0.85},
+      "maximum_critical_field_errors": 0,
+      "requirements": ["all selected methods produce metrics", "each configured metric meets its minimum", "critical mapping errors are zero"]
+    },
+    "stage3": {
+      "name": "Transformation",
+      "minimum_rows_transformed": 1,
+      "maximum_transform_errors": 0,
+      "requirements": ["transformation completes", "zero transformation errors", "target columns are emitted without source-name leakage"]
+    },
+    "stage4": {
+      "name": "Cloud Load",
+      "minimum_rows_loaded": 1,
+      "require_load_success": true,
+      "row_match_tolerance": 0.99,
+      "requirements": ["target load succeeds", "at least one row is loaded", "loaded row count matches the transformed-row expectation"]
+    },
+    "stage5": {
+      "name": "Validation & Smoke Tests",
+      "required_validation_status": "PASSED",
+      "minimum_smoke_pass_rate": 1.0,
+      "allow_warnings": false,
+      "requirements": ["validation status is PASSED", "all mandatory checks pass", "no disallowed warnings remain", "all smoke tests pass"]
+    }
+  },
+  "pass_definition": {
+    "description": "A final measurement passes only when migration integrity and schema-matching research quality both pass.",
+    "migration_integrity_gate": {
+      "required_validation_status": "PASSED",
+      "allow_optional_warnings": false,
+      "required_checks": [
+        "execution_completed",
+        "target_exists",
+        "row_preservation",
+        "schema_completeness",
+        "type_compatibility",
+        "source_name_leakage",
+        "primary_key_uniqueness",
+        "not_null_constraints",
+        "business_rules",
+        "smoke_tests"
+      ]
+    },
+    "schema_matching_quality_gate": {
+      "minimum_metrics": {
+        "Accuracy": 0.85,
+        "Precision": 0.85,
+        "Recall": 0.85,
+        "F1-score": 0.85
+      },
+      "maximum_critical_field_errors": 0,
+      "require_metrics_for_each_selected_method": true
+    },
+    "pass_requires_both_gates": true
+  }
+}

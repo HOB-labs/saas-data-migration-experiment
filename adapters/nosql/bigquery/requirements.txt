@@ -1,0 +1,48 @@
+# =============================================================================
+# NOSQL MIGRATION PIPELINE — Python Dependencies
+# =============================================================================
+# Install with:
+#   pip install -r requirements.txt
+#
+# Tested on Python 3.10+
+# =============================================================================
+
+# ── Embedding models (Stage 2 — AI schema matching) ──────────────────────────
+sentence-transformers>=2.7.0      # MiniLM, MPNet, BGE model loading + inference
+torch>=2.0.0                      # PyTorch backend for sentence-transformers
+
+# ── Evaluation metrics ────────────────────────────────────────────────────────
+scikit-learn>=1.3.0               # Accuracy, Precision, Recall, F1-score
+
+# ── Memory profiling ──────────────────────────────────────────────────────────
+psutil>=5.9.0                     # RSS memory usage tracking
+
+# ── Data handling ─────────────────────────────────────────────────────────────
+pandas>=2.0.0                     # DataFrame operations
+numpy>=1.24.0                     # Numerical operations
+
+# ── MongoDB source database ───────────────────────────────────────────────────
+pymongo>=4.6.0                    # MongoDB driver
+
+# ── Dataset downloading ───────────────────────────────────────────────────────
+requests>=2.31.0                  # HTTP downloads (FSA API, Land Registry, GitHub)
+
+# ── Google BigQuery target (NoSQL-to-BigQuery only) ──────────────────────────
+google-cloud-bigquery>=3.11.0     # BigQuery client
+google-cloud-bigquery-storage>=2.22.0  # Faster BQ reads (optional but recommended)
+db-dtypes>=1.1.0                  # BigQuery pandas dtype support
+pyarrow>=12.0.0                   # Arrow serialisation for BQ loads
+google-cloud-storage>=2.13.1,<4  # Google Cloud Storage client
+
+
+# ── Snowflake target (NoSQL-to-Snowflake only) ────────────────────────────────
+snowflake-connector-python>=3.5.0 # Snowflake connector
+snowflake-sqlalchemy>=1.5.0       # Snowflake SQLAlchemy dialect
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tqdm>=4.66.0                      # Progress bars
+python-dotenv>=1.0.0              # Optional: load .env config overrides
+matplotlib>=3.7.0            # Framework evidence-package figures
+
+# Shared HITL governance portal
+-r data_migration_governance/requirements.txt
